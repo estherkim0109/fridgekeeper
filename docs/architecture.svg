@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" font-family="Apple SD Gothic Neo, Noto Sans KR, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6f78"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#E3651D"/>
+    </marker>
+  </defs>
+  <rect width="1600" height="1000" fill="#ffffff"/>
+  <text x="50" y="62" font-size="34" font-weight="800" fill="#124B5A">냉장고 지킴이 (FridgeKeeper) 최종 시스템 아키텍처</text>
+
+  <!-- Azure resource group -->
+  <rect x="330" y="100" width="1240" height="620" rx="16" fill="#EAF3F0" stroke="#9cc9bb" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="355" y="138" font-size="22" font-weight="700" fill="#2a9d8f">Microsoft Azure · 리소스 그룹 rg-fridgekeeper (Korea Central)</text>
+
+  <!-- User -->
+  <rect x="40" y="300" width="230" height="170" rx="12" fill="#fff" stroke="#124B5A" stroke-width="2.5"/>
+  <circle cx="155" cy="345" r="22" fill="#124B5A"/>
+  <path d="M115 400 q40 -45 80 0 v10 h-80z" fill="#124B5A"/>
+  <text x="155" y="440" font-size="22" font-weight="700" fill="#124B5A" text-anchor="middle">사용자</text>
+  <text x="155" y="462" font-size="15" fill="#333" text-anchor="middle">웹 브라우저 (PC·모바일)</text>
+
+  <!-- Web App -->
+  <rect x="370" y="170" width="380" height="430" rx="12" fill="#fff" stroke="#124B5A" stroke-width="2.5"/>
+  <text x="395" y="210" font-size="24" font-weight="800" fill="#124B5A">Azure Web App</text>
+  <text x="395" y="236" font-size="15" fill="#333">App Service Plan Linux B1 · Web App for Containers</text>
+  <rect x="395" y="255" width="330" height="200" rx="10" fill="#E8F1F5" stroke="#2496ED" stroke-width="1.5"/>
+  <text x="410" y="282" font-size="16" font-weight="700" fill="#2496ED">🐳 Docker 컨테이너 (python:3.12-slim)</text>
+  <text x="410" y="310" font-size="16" font-weight="700" fill="#124B5A">Streamlit 웹앱 (app.py)</text>
+  <text x="410" y="336" font-size="15" fill="#333">· 🧊 내 냉장고: 목록·검색·소비/폐기</text>
+  <text x="410" y="360" font-size="15" fill="#333">· ➕ 재료 등록: 정보 + 사진 업로드</text>
+  <text x="410" y="384" font-size="15" fill="#333">· 🔔 알림 확인</text>
+  <text x="410" y="408" font-size="15" fill="#333">· 🍳 AI 레시피 추천</text>
+  <text x="410" y="432" font-size="15" fill="#333">· 📊 통계 대시보드</text>
+  <text x="395" y="490" font-size="15" font-weight="700" fill="#124B5A">앱 설정 (환경변수)</text>
+  <text x="395" y="514" font-size="14" fill="#555">DATABASE_URL · AZURE_STORAGE_CONNECTION_STRING</text>
+  <text x="395" y="536" font-size="14" fill="#555">AZURE_OPENAI_* · WEBSITES_PORT=8000</text>
+  <text x="395" y="570" font-size="13" fill="#888">키는 코드·GitHub에 없이 앱 설정에만 저장</text>
+
+  <!-- SQL DB -->
+  <rect x="870" y="170" width="330" height="150" rx="12" fill="#fff" stroke="#124B5A" stroke-width="2.5"/>
+  <ellipse cx="915" cy="210" rx="22" ry="8" fill="#124B5A"/><rect x="893" y="210" width="44" height="40" fill="#124B5A"/><ellipse cx="915" cy="250" rx="22" ry="8" fill="#124B5A"/>
+  <text x="950" y="212" font-size="22" font-weight="800" fill="#124B5A">Azure SQL Database</text>
+  <text x="950" y="238" font-size="14" fill="#333">서버리스 · 무료 제공(Free offer)</text>
+  <text x="890" y="280" font-size="14" fill="#333">ingredients · notifications</text>
+  <text x="890" y="302" font-size="14" fill="#333">recipe_history</text>
+
+  <!-- Blob -->
+  <rect x="870" y="360" width="330" height="130" rx="12" fill="#fff" stroke="#E3651D" stroke-width="2.5"/>
+  <rect x="893" y="385" width="44" height="34" rx="5" fill="#E3651D"/><path d="M897 415 l12 -14 l9 9 l6 -6 l10 11z" fill="#fff"/>
+  <text x="950" y="402" font-size="22" font-weight="800" fill="#E3651D">Blob Storage</text>
+  <text x="950" y="428" font-size="14" fill="#333">Standard_LRS · 비공개 컨테이너</text>
+  <text x="890" y="466" font-size="14" fill="#333">ingredient-photos (식재료 사진)</text>
+
+  <!-- OpenAI -->
+  <rect x="870" y="530" width="330" height="130" rx="12" fill="#fff" stroke="#E3651D" stroke-width="2.5"/>
+  <rect x="893" y="555" width="44" height="36" rx="8" fill="#E3651D"/><circle cx="907" cy="570" r="4" fill="#fff"/><circle cx="923" cy="570" r="4" fill="#fff"/>
+  <text x="950" y="572" font-size="22" font-weight="800" fill="#E3651D">Azure OpenAI</text>
+  <text x="950" y="598" font-size="14" fill="#333">gpt-4.1-mini 배포</text>
+  <text x="890" y="636" font-size="14" fill="#333">보유·임박 재료 → 레시피 2가지 생성</text>
+
+  <!-- Functions -->
+  <rect x="1290" y="170" width="250" height="190" rx="12" fill="#fff" stroke="#E3651D" stroke-width="2.5"/>
+  <path d="M1322 190 l-16 34 h14 l-8 30 l24 -40 h-14 l10 -24z" fill="#E3651D"/>
+  <text x="1355" y="215" font-size="22" font-weight="800" fill="#E3651D">Functions</text>
+  <text x="1355" y="240" font-size="14" fill="#333">Flex Consumption</text>
+  <text x="1310" y="282" font-size="14" fill="#333">⏰ Timer: 매일 09:00 KST</text>
+  <text x="1310" y="306" font-size="14" fill="#333">🌐 HTTP: 수동 점검 (함수 키)</text>
+  <text x="1310" y="336" font-size="13" fill="#888">Python 3.12 · function_app.py</text>
+
+  <!-- ACR -->
+  <rect x="370" y="630" width="380" height="70" rx="12" fill="#fff" stroke="#E3651D" stroke-width="2.5"/>
+  <text x="395" y="663" font-size="20" font-weight="800" fill="#E3651D">Container Registry (Basic)</text>
+  <text x="395" y="686" font-size="14" fill="#333">fridgekeeper:latest 이미지 저장</text>
+
+  <!-- legend -->
+  <rect x="1290" y="560" width="250" height="40" rx="8" fill="#fff" stroke="#124B5A" stroke-width="2"/>
+  <text x="1415" y="586" font-size="15" fill="#124B5A" text-anchor="middle">1~7주차 학습 기술</text>
+  <rect x="1290" y="615" width="250" height="40" rx="8" fill="#fff" stroke="#E3651D" stroke-width="2"/>
+  <text x="1415" y="641" font-size="15" fill="#E3651D" text-anchor="middle">9주차 이후 학습 기술</text>
+
+  <!-- arrows -->
+  <line x1="272" y1="385" x2="366" y2="385" stroke="#5b6f78" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="280" y="375" font-size="14" fill="#5b6f78">① HTTPS</text>
+
+  <line x1="752" y1="245" x2="866" y2="245" stroke="#5b6f78" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="760" y="234" font-size="13" fill="#5b6f78">② 데이터 저장·조회</text>
+
+  <line x1="752" y1="425" x2="866" y2="425" stroke="#5b6f78" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="760" y="414" font-size="13" fill="#5b6f78">③ 사진 업로드</text>
+
+  <line x1="752" y1="595" x2="866" y2="595" stroke="#5b6f78" stroke-width="2.5" marker-start="url(#a)" marker-end="url(#a)"/>
+  <text x="760" y="584" font-size="13" fill="#5b6f78">④ 재료 → 레시피</text>
+
+  <line x1="1288" y1="245" x2="1204" y2="245" stroke="#E3651D" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="1210" y="380" font-size="13" fill="#E3651D">⑤ 임박 재료 조회</text>
+  <text x="1210" y="398" font-size="13" fill="#E3651D">→ 알림 저장</text>
+  <line x1="1250" y1="245" x2="1250" y2="365" stroke="#E3651D" stroke-width="1.5" stroke-dasharray="4 4"/>
+
+  <line x1="560" y1="628" x2="560" y2="604" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="570" y="622" font-size="13" fill="#5b6f78">이미지 pull</text>
+
+  <!-- deploy flow -->
+  <text x="50" y="800" font-size="24" font-weight="800" fill="#124B5A">배포 흐름</text>
+  <rect x="200" y="760" width="250" height="80" rx="10" fill="#EAF3F0"/>
+  <text x="325" y="793" font-size="18" font-weight="700" fill="#124B5A" text-anchor="middle">로컬 개발</text>
+  <text x="325" y="818" font-size="14" fill="#333" text-anchor="middle">VS Code · Docker Desktop</text>
+  <rect x="530" y="760" width="250" height="80" rx="10" fill="#EAF3F0"/>
+  <text x="655" y="793" font-size="18" font-weight="700" fill="#124B5A" text-anchor="middle">docker build</text>
+  <text x="655" y="818" font-size="14" fill="#333" text-anchor="middle">--platform linux/amd64</text>
+  <rect x="860" y="760" width="250" height="80" rx="10" fill="#EAF3F0"/>
+  <text x="985" y="793" font-size="18" font-weight="700" fill="#124B5A" text-anchor="middle">docker push</text>
+  <text x="985" y="818" font-size="14" fill="#333" text-anchor="middle">→ Container Registry</text>
+  <rect x="1190" y="760" width="250" height="80" rx="10" fill="#124B5A"/>
+  <text x="1315" y="793" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Azure Web App</text>
+  <text x="1315" y="818" font-size="14" fill="#cfe" text-anchor="middle">이미지 pull · 컨테이너 실행</text>
+  <line x1="452" y1="800" x2="526" y2="800" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="782" y1="800" x2="856" y2="800" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="1112" y1="800" x2="1186" y2="800" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+
+  <rect x="200" y="870" width="250" height="80" rx="10" fill="#EAF3F0"/>
+  <text x="325" y="903" font-size="18" font-weight="700" fill="#124B5A" text-anchor="middle">GitHub</text>
+  <text x="325" y="928" font-size="14" fill="#333" text-anchor="middle">소스코드 (키 제외)</text>
+  <rect x="530" y="870" width="580" height="80" rx="10" fill="#EAF3F0"/>
+  <text x="820" y="903" font-size="18" font-weight="700" fill="#124B5A" text-anchor="middle">az functionapp deployment source config-zip</text>
+  <text x="820" y="928" font-size="14" fill="#333" text-anchor="middle">functions/ 코드 → Function App</text>
+  <rect x="1190" y="870" width="250" height="80" rx="10" fill="#E3651D"/>
+  <text x="1315" y="903" font-size="18" font-weight="700" fill="#fff" text-anchor="middle">Azure Functions</text>
+  <text x="1315" y="928" font-size="14" fill="#fff" text-anchor="middle">Timer 실행</text>
+  <line x1="325" y1="842" x2="325" y2="866" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="452" y1="910" x2="526" y2="910" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="1112" y1="910" x2="1186" y2="910" stroke="#5b6f78" stroke-width="2.5" marker-end="url(#a)"/>
+</svg>
