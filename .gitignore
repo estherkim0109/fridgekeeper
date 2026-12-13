@@ -1,0 +1,21 @@
+# 비밀 정보
+.env
+.env.*
+!.env.example
+functions/local.settings.json
+*.pem
+*.key
+
+# 로컬 데이터
+data/
+app/data/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.python_packages/
+
+# OS
+.DS_Store

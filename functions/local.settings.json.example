@@ -1,0 +1,9 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "python",
+    "DATABASE_URL": "mssql+pymssql://<user>:<password>@<server>.database.windows.net/<db>",
+    "NOTIFY_DAYS": "3"
+  }
+}
