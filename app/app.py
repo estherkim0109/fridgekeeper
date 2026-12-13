@@ -82,7 +82,7 @@ with tab_list:
             st.markdown(f"**{it['name']}** · {it['category']}")
             st.markdown(f"{dot} **{label}** · {it['expiry_date']:%Y-%m-%d} · 수량 {it['quantity']}")
             b1, b2 = st.columns(2)
-            if b1.button("✅ 다 먹음", key=f"c{it['id']}", width="stretch"):
+            if b1.button("✅ 소비", key=f"c{it['id']}", width="stretch"):
                 db.set_status(engine, it["id"], "consumed")
                 st.toast(f"{it['name']} 소비 처리했어요")
                 st.rerun()

@@ -80,7 +80,7 @@ az appservice plan create -g $RG -n $PLAN -l $LOC --is-linux --sku B1 -o none
 ACR_USER=$(az acr credential show -n $ACR --query username -o tsv)
 ACR_PASS=$(az acr credential show -n $ACR --query "passwords[0].value" -o tsv)
 az webapp create -g $RG -p $PLAN -n $WEBAPP \
-  --container-image-name $ACR.azurecr.io/fridgekeeper:latest \
+  --container-image-name fridgekeeper:latest \
   --container-registry-url https://$ACR.azurecr.io \
   --container-registry-user "$ACR_USER" --container-registry-password "$ACR_PASS" -o none
 az webapp config appsettings set -g $RG -n $WEBAPP -o none --settings \
