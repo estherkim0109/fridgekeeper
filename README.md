@@ -85,6 +85,8 @@ Azure 리소스에 연결하려면 `.env.example` 을 `.env` 로 복사하고 �
 
 ## Azure 배포
 
+> 배포 주소 https://fridgekeeper-gdudp.azurewebsites.net 에서 실행을 확인하고 화면을 캡처(`docs/screenshots/`)한 뒤, 비용 정리를 위해 2026-12-13에 리소스 그룹을 삭제했습니다. 아래 `deploy.sh` 로 같은 구성을 다시 만들 수 있습니다(주소는 새로 생성됨).
+
 `deploy.sh` 에 실제 사용한 명령어를 순서대로 정리했습니다. 요약:
 
 1. 리소스 그룹 생성 (`rg-fridgekeeper`, Korea Central)
